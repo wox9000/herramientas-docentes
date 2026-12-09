@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walter Cuesta · Herramientas escolares</title>
+<meta name="claude:search" content="Página de presentación de un bibliotecario y desarrollador que reúne herramientas web gratuitas para el papeleo escolar de Entre Ríos: cuadro de calificación anual, formularios de salidas educativas, conversor de apellidos y notas imprimibles. Tiene tarjetas por herramienta, principios de privacidad, una sección sobre el autor y contacto. Parecida a un portafolio o panel de apps.">
+<style>
+/* VOICE: cercana y prolija, como una buena circular escolar escrita por alguien que sabe de tecnología.
+   IDEA: la carpeta de planillas de la escuela; cada herramienta es una hoja que ya viene resuelta.
+   PICTURE: pila de planillas A4 con la grilla, la franja celeste oficial y la diagonal roja de anulación.
+   COLOUR and TYPE: papel blanco, tinta azul de guardapolvo, celeste de planilla, rojo de corrección; Zilla Slab + Atkinson Hyperlegible.
+   LAYOUT: portada con texto y pila de hojas, grilla de tarjetas-carpeta, principios en una fila, autor y contacto. */
+:root{color-scheme:light;--bg:#ffffff;--paper:#f3f7f9;--ink:#13293d;--mute:#4f6475;--line:#d5e0e7;--cel:#b6dde8;--celx:#e3f1f6;--red:#c8102e;--blue:#1f4e79}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1720;--paper:#13212d;--ink:#e8f0f5;--mute:#9db1c0;--line:#24394a;--cel:#2c5b6e;--celx:#16313d;--red:#ff5a6e;--blue:#8cc4ee}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1720;--paper:#13212d;--ink:#e8f0f5;--mute:#9db1c0;--line:#24394a;--cel:#2c5b6e;--celx:#16313d;--red:#ff5a6e;--blue:#8cc4ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+.band{padding:clamp(36px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zilla+Slab:wght@600;700&display=swap">
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,18px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Zilla Slab",serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--red)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--mute);font-weight:700;font-size:15px;padding:10px 0}
+.top nav a:hover{color:var(--ink)}
+</style>
+<header class="top">
+  <a class="brand" href="#">Walter Cuesta<b>.</b></a>
+  <nav><a href="#apps">Herramientas</a><a href="#como">Cómo trabajan</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<style>
+.hero{background:var(--celx)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5.2vw,54px)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--red) 30%,transparent) 0)}
+.hero p{font-size:19px;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.b.pri{background:var(--ink);color:var(--bg)}
+.stack{position:relative;aspect-ratio:1.15}
+.stack svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{max-width:460px;width:100%;margin:0 auto}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Gratis · Sin registro · Para Entre Ríos</span>
+      <h1>Herramientas para que el <em>papeleo escolar</em> no te robe la tarde</h1>
+      <p>Planillas, formularios y listas del día a día docente, resueltos desde el celular o la PC y listos para imprimir en A4. Las hago desde la biblioteca y la referencia técnica, mirando lo que de verdad complica en la escuela.</p>
+      <div class="ctas"><a class="b pri" href="#apps">Ver herramientas</a><a class="b" href="#contacto">Proponer una</a></div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <svg viewBox="0 0 460 400">
+        <defs>
+          <g id="rows">
+            <path d="M0 0H300M0 18H300M0 36H300M0 54H300M0 72H300M0 90H300M0 108H300M0 126H300M0 144H300M0 162H300" stroke="#cfdbe3" stroke-width="1.2"/>
+            <path d="M24 0V162M120 0V162M150 0V162M180 0V162M210 0V162M240 0V162" stroke="#cfdbe3" stroke-width="1.2"/>
+          </g>
+        </defs>
+        <g transform="translate(118 42) rotate(7 160 150)"><rect width="320" height="250" rx="6" fill="#0b2233" opacity=".12" transform="translate(6 10)"/><rect width="320" height="250" rx="6" fill="#fff" stroke="#c9d6de"/><rect x="10" y="12" width="300" height="20" fill="#e3f1f6"/><use href="#rows" x="10" y="60"/></g>
+        <g transform="translate(70 70) rotate(-4 160 150)"><rect width="320" height="250" rx="6" fill="#0b2233" opacity=".12" transform="translate(6 10)"/><rect width="320" height="250" rx="6" fill="#fff" stroke="#c9d6de"/><rect x="10" y="12" width="300" height="20" fill="#e3f1f6"/><use href="#rows" x="10" y="60"/></g>
+        <g transform="translate(30 104)">
+          <rect width="330" height="260" rx="6" fill="#0b2233" opacity=".16" transform="translate(8 12)"/>
+          <rect width="330" height="260" rx="6" fill="#fff" stroke="#b9c9d3"/>
+          <rect x="12" y="12" width="306" height="22" fill="#b6dde8"/>
+          <rect x="70" y="19" width="190" height="8" rx="3" fill="#13293d" opacity=".75"/>
+          <rect x="12" y="42" width="60" height="5" rx="2" fill="#13293d" opacity=".5"/><rect x="230" y="42" width="40" height="5" rx="2" fill="#13293d" opacity=".5"/>
+          <use href="#rows" x="15" y="62"/>
+          <g font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="#13293d">
+            <text x="20" y="75">1</text><text x="44" y="75">ACOSTA, Benjamín</text><text x="143" y="75">8</text><text x="173" y="75">7</text><text x="203" y="75">9</text><text x="233" y="75">8</text>
+            <text x="20" y="93">2</text><text x="44" y="93">ALMADA, Martina</text><text x="143" y="93">9</text><text x="173" y="93">9</text><text x="200" y="93" fill="#c8102e" text-decoration="underline">EPAC</text><text x="233" y="93">7</text>
+            <text x="20" y="111">3</text><text x="44" y="111">BRAVO, Sofía</text><text x="143" y="111">7</text><text x="173" y="111">8</text><text x="203" y="111">8</text><text x="233" y="111">10</text>
+          </g>
+          <path d="M39 116 L315 224" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+          <g transform="translate(250 196) rotate(-12)"><rect width="88" height="34" rx="6" fill="none" stroke="#1f4e79" stroke-width="2.4"/><text x="44" y="23" text-anchor="middle" font-family="Zilla Slab, serif" font-weight="700" font-size="16" fill="#1f4e79">PDF A4</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4vw,42px)}
+.sec-h p{margin:0;color:var(--mute);max-width:30em}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.app{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.app::before{content:"";position:absolute;left:-1px;top:-17px;width:44%;height:18px;background:var(--paper);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.app svg{width:46px;height:46px}
+.app h3{font-size:24px}
+.norm{font-size:14px;font-weight:700;color:var(--blue)}
+.app p{margin:0;color:var(--mute)}
+.who{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.acts a:first-child{background:var(--ink);color:var(--bg)}
+.acts a+a{color:var(--ink);border:1px solid var(--line)}
+</style>
+<section class="band" id="apps">
+  <div class="wrap">
+    <div class="sec-h"><h2>Herramientas</h2><p>Cada una nació de un trámite real en la escuela. Se abren en el navegador, sin instalar nada.</p></div>
+    <div class="apps" id="list"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--ink);color:var(--bg)}
+.how h2{font-size:clamp(30px,4vw,42px);margin-bottom:28px}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.prin div{border-top:3px solid var(--cel);padding-top:16px}
+.prin h3{font-size:22px;margin-bottom:6px}
+.prin p{margin:0;opacity:.85}
+</style>
+<section class="band how" id="como">
+  <div class="wrap">
+    <h2>Cómo trabajan</h2>
+    <div class="prin">
+      <div><h3>Tus datos no salen de tu equipo</h3><p>Nombres y notas se guardan solo en tu navegador. No hay servidor, cuenta ni base de datos.</p></div>
+      <div><h3>Pensadas para el celular</h3><p>Funcionan en cualquier teléfono y descargan el PDF listo para imprimir o mandar a la dirección.</p></div>
+      <div><h3>Basadas en la norma</h3><p>Cada herramienta indica la resolución del CGE en la que se apoya, así sabés de dónde sale cada campo.</p></div>
+      <div><h3>Código abierto</h3><p>Todo está publicado en GitHub: cualquier escuela puede usarlo, revisarlo o adaptarlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.about h2{font-size:clamp(30px,4vw,42px)}
+.about p{margin:0 0 14px}
+.roles{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.roles li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:12px;align-items:start}
+.roles li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--red);margin-top:9px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <h2>Sobre mí</h2>
+    <div>
+      <p>Soy Walter Cuesta, de General Ramírez. Hace doce años trabajo en escuelas primarias y secundarias de Entre Ríos. Vengo de la biblioteca: me formé como bibliotecario documentalista y estudié historia, así que ordenar información para que otros la encuentren es lo mío.</p>
+      <p>Hoy sumo el desarrollo web a ese oficio. Cuando veo a un equipo docente perder horas con un formulario, me pregunto si se puede resolver con una herramienta simple, gratuita y que cuide los datos.</p>
+      <ul class="roles">
+        <li>Bibliotecario en la Escuela Primaria N.º 13 “Blanco Encalada”</li>
+        <li>Referente Técnico Escolar en la Escuela Secundaria N.º 14, Estación Camps</li>
+        <li>Referente Técnico Institucional en el ISFD “Paulo Freire”</li>
+        <li>Estudiante de la Tecnicatura Universitaria en Desarrollo Web (UNER)</li>
+        <li>Tableros de datos con Python y SQL para el sector comercial</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--celx)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(28px,3.6vw,40px);max-width:16em}
+.contact p{color:var(--mute);margin:10px 0 0;max-width:34em}
+footer{padding:26px max(5vw,18px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div><h2>¿Qué trámite te hace perder más tiempo?</h2><p>Contame cuál es y en qué escuela trabajás. Las mejores ideas para nuevas herramientas salen de ahí.</p></div>
+    <div class="ctas"><a class="b pri" href="https://www.linkedin.com/in/waltercuesta/">Escribime en LinkedIn</a><a class="b" href="https://github.com/wox9000">Ver GitHub</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Herramientas independientes. No son oficiales del Consejo General de Educación de Entre Ríos.</span><span>© <span id="y"></span> Walter Cuesta</span></div></footer>
+
+<script>
+{
+const ICON={
+  grid:'<rect x="6" y="8" width="36" height="32" rx="3" fill="var(--celx)" stroke="var(--blue)" stroke-width="2.5"/><path d="M6 17h36M18 17v23M6 26h36M6 33h36" stroke="var(--blue)" stroke-width="2"/><path d="M20 28l20 10" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>',
+  bus:'<rect x="7" y="9" width="34" height="26" rx="5" fill="var(--celx)" stroke="var(--blue)" stroke-width="2.5"/><path d="M7 22h34M15 9v13M33 9v13" stroke="var(--blue)" stroke-width="2"/><circle cx="15" cy="37" r="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/><circle cx="33" cy="37" r="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/><path d="M33 27h4M30 24v6" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>',
+  abc:'<rect x="6" y="8" width="36" height="32" rx="3" fill="var(--celx)" stroke="var(--blue)" stroke-width="2.5"/><path d="M12 18h14M12 25h18M12 32h12" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/><text x="34" y="24" text-anchor="middle" font-family="Zilla Slab, serif" font-weight="700" font-size="11" fill="var(--red)">AZ</text>',
+  note:'<path d="M10 6h20l8 8v28H10z" fill="var(--celx)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 6v8h8" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22h16M16 28h16M16 34h10" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/><path d="M34 30l6-6" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>'
+};
+const APPS=[
+  {n:'Cuadro de Calificación Anual',i:'grid',norm:'Res. N.º 0920/19 CGE',d:'Cargá notas de 6 a 10 o EPAC desde el celular y descargá la planilla de diciembre y febrero en A4, con la diagonal roja y los totales ya calculados.',who:'Para maestros y maestras de grado',url:'https://wox9000.github.io/cuadro-calificacion-cge/',code:'https://github.com/wox9000/cuadro-calificacion-cge'},
+  {n:'Salidas educativas y salud',i:'bus',norm:'Res. N.º 4533/18 CGE',d:'Encontrá los formularios que te corresponden según tu rol, completá fichas de salud y autorizaciones, y guardalas en PDF.',who:'Para familias, docentes responsables, directivos y supervisión',url:'https://wox9000.github.io/Res.-4533-18-CGE/',code:'https://github.com/wox9000/Res.-4533-18-CGE'},
+  {n:'Convertir apellidos',i:'abc',norm:'Nóminas y listados',d:'Pasá una lista de nombres a mayúsculas, uní apellido y nombre y prepará la tabla para ordenar a varones y mujeres como pide la nómina.',who:'Para secretaría y docentes que arman listas',url:'https://wox9000.github.io/appConvertirApellidos/',code:'https://github.com/wox9000/appConvertirApellidos'},
+  {n:'Notitas',i:'note',norm:'Comunicación con familias',d:'Escribí una nota corta y sacá varias copias en una sola hoja A4, en dos columnas, listas para recortar y mandar en el cuaderno.',who:'Para docentes y equipos directivos',url:'https://wox9000.github.io/app-Notitas/',code:'https://github.com/wox9000/app-Notitas'}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=APPS.map(a=>`<article class="app">
+  <svg viewBox="0 0 48 48" aria-hidden="true">${ICON[a.i]}</svg>
+  <span class="norm">${e(a.norm)}</span><h3>${e(a.n)}</h3><p>${e(a.d)}</p>
+  <div class="who">${e(a.who)}</div>
+  <div class="acts"><a href="${e(a.url)}">Abrir herramienta</a><a href="${e(a.code)}">Código</a></div>
+</article>`).join('');
+document.getElementById('y').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
