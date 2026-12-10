@@ -108,7 +108,6 @@ a{color:var(--blue)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
 .acts a:first-child{background:var(--ink);color:var(--bg)}
-.acts a+a{color:var(--ink);border:1px solid var(--line)}
 </style>
 <section class="band" id="apps">
   <div class="wrap">
@@ -124,6 +123,7 @@ a{color:var(--blue)}
 .prin div{border-top:3px solid var(--cel);padding-top:16px}
 .prin h3{font-size:22px;margin-bottom:6px}
 .prin p{margin:0;opacity:.85}
+.prin a{color:inherit;font-weight:700}
 </style>
 <section class="band how" id="como">
   <div class="wrap">
@@ -132,7 +132,7 @@ a{color:var(--blue)}
       <div><h3>Tus datos no salen de tu equipo</h3><p>Nombres y notas se guardan solo en tu navegador. No hay servidor, cuenta ni base de datos.</p></div>
       <div><h3>Pensadas para el celular</h3><p>Funcionan en cualquier teléfono y descargan el PDF listo para imprimir o mandar a la dirección.</p></div>
       <div><h3>Basadas en la norma</h3><p>Cada herramienta indica la resolución del CGE en la que se apoya, así sabés de dónde sale cada campo.</p></div>
-      <div><h3>Código abierto</h3><p>Todo está publicado en GitHub: cualquier escuela puede usarlo, revisarlo o adaptarlo.</p></div>
+      <div><h3>Código abierto</h3><p>Todo está publicado en <a href="https://github.com/wox9000">GitHub</a>: cualquier escuela puede usarlo, revisarlo o adaptarlo.</p></div>
     </div>
   </div>
 </section>
@@ -188,17 +188,17 @@ const ICON={
   note:'<path d="M10 6h20l8 8v28H10z" fill="var(--celx)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 6v8h8" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22h16M16 28h16M16 34h10" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/><path d="M34 30l6-6" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>'
 };
 const APPS=[
-  {n:'Cuadro de Calificación Anual',i:'grid',norm:'Res. N.º 0920/19 CGE',d:'Cargá notas de 6 a 10 o EPAC desde el celular y descargá la planilla de diciembre y febrero en A4, con la diagonal roja y los totales ya calculados.',who:'Para maestros y maestras de grado',url:'https://wox9000.github.io/cuadro-calificacion-cge/',code:'https://github.com/wox9000/cuadro-calificacion-cge'},
-  {n:'Salidas educativas y salud',i:'bus',norm:'Res. N.º 4533/18 CGE',d:'Encontrá los formularios que te corresponden según tu rol, completá fichas de salud y autorizaciones, y guardalas en PDF.',who:'Para familias, docentes responsables, directivos y supervisión',url:'https://wox9000.github.io/Res.-4533-18-CGE/',code:'https://github.com/wox9000/Res.-4533-18-CGE'},
-  {n:'Convertir apellidos',i:'abc',norm:'Nóminas y listados',d:'Pasá una lista de nombres a mayúsculas, uní apellido y nombre y prepará la tabla para ordenar a varones y mujeres como pide la nómina.',who:'Para secretaría y docentes que arman listas',url:'https://wox9000.github.io/appConvertirApellidos/',code:'https://github.com/wox9000/appConvertirApellidos'},
-  {n:'Notitas',i:'note',norm:'Comunicación con familias',d:'Escribí una nota corta y sacá varias copias en una sola hoja A4, en dos columnas, listas para recortar y mandar en el cuaderno.',who:'Para docentes y equipos directivos',url:'https://wox9000.github.io/app-Notitas/',code:'https://github.com/wox9000/app-Notitas'}
+  {n:'Cuadro de Calificación Anual',i:'grid',norm:'Res. N.º 0920/19 CGE',d:'Cargá notas de 6 a 10 o EPAC desde el celular y descargá la planilla de diciembre y febrero en A4, con la diagonal roja y los totales ya calculados.',who:'Para maestros y maestras de grado',url:'https://wox9000.github.io/cuadro-calificacion-cge/'},
+  {n:'Salidas educativas y salud',i:'bus',norm:'Res. N.º 4533/18 CGE',d:'Encontrá los formularios que te corresponden según tu rol, completá fichas de salud y autorizaciones, y guardalas en PDF.',who:'Para familias, docentes responsables, directivos y supervisión',url:'https://wox9000.github.io/Res.-4533-18-CGE/'},
+  {n:'Convertir apellidos',i:'abc',norm:'Nóminas y listados',d:'Pasá una lista de nombres a mayúsculas, uní apellido y nombre y prepará la tabla para ordenar a varones y mujeres como pide la nómina.',who:'Para secretaría y docentes que arman listas',url:'https://wox9000.github.io/appConvertirApellidos/'},
+  {n:'Notitas',i:'note',norm:'Comunicación con familias',d:'Escribí una nota corta y sacá varias copias en una sola hoja A4, en dos columnas, listas para recortar y mandar en el cuaderno.',who:'Para docentes y equipos directivos',url:'https://wox9000.github.io/app-Notitas/'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=APPS.map(a=>`<article class="app">
   <svg viewBox="0 0 48 48" aria-hidden="true">${ICON[a.i]}</svg>
   <span class="norm">${e(a.norm)}</span><h3>${e(a.n)}</h3><p>${e(a.d)}</p>
   <div class="who">${e(a.who)}</div>
-  <div class="acts"><a href="${e(a.url)}">Abrir herramienta</a><a href="${e(a.code)}">Código</a></div>
+  <div class="acts"><a href="${e(a.url)}">Abrir herramienta</a></div>
 </article>`).join('');
 document.getElementById('y').textContent=new Date().getFullYear();
 }
